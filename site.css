@@ -25,8 +25,6 @@ nav a[aria-current]::before{content:"";width:8px;height:8px;background:var(--red
 /* The dashed frame with square handles. Closed on all sides, on the same edges as the columns below. */
 .frame{position:relative;border:1.5px dashed var(--mut)}
 .frame>s{position:absolute;width:13px;height:13px;border:2px solid var(--ink);background:var(--bg);z-index:2;transform:translate(-50%,-50%)}
-/* Work only: one red square in the bottom right handle of the frame, the same mark as the menu. */
-.work .frame>s:last-of-type{background:linear-gradient(var(--red),var(--red)) center/5px 5px no-repeat,var(--bg)}
 .top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);padding:8px var(--pad) 0;align-items:center}
 .solo{grid-template-columns:minmax(0,1fr)}
 @media(min-width:861px){.top:not(.solo)>.hero{grid-column:span 2}}
