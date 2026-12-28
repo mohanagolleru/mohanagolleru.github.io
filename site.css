@@ -118,7 +118,6 @@ footer{padding:0 var(--pad) 24px;display:flex;flex-wrap:wrap;gap:0 28px;color:va
 /* The full name: one line on laptops, a little smaller on phones. */
 @media(max-width:700px){.home{--name:26px}}@media(max-width:360px){.home{--name:23px}}
 /* Contact links: a small icon, then the underlined word. */
-.ci{width:16px;height:16px;flex:none}.side a,footer a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.side a span,footer a span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;line-height:26px}
-.home .side a,footer a{min-height:44px}
-@media(min-width:1061px){.home .side a{min-height:clamp(42px,3.5vw,50px)}.home .side li{display:flex;justify-content:center}}
-@media(max-width:400px){.home .side ul{gap:0 16px}footer{gap:0 20px}.ci{width:15px;height:15px}.side a,footer a{gap:6px}}
+.ci{width:13px;height:13px;flex:none}.side a,footer a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:var(--small);text-decoration:none}.side a span,footer a span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;line-height:26px}
+@media(min-width:1061px){.home .side a{min-height:clamp(40px,3.2vw,46px)}.home .side li{display:flex;justify-content:center}}
+@media(max-width:400px){footer{gap:0 24px}}
