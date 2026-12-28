@@ -1,453 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>1. Agentic Coding/Vibe Coding? | Mohan Golleru</title>
-  <meta name="description" content="Build and publish a website by talking to an open-source agentic coding tool." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #FAFAF8;
-      --card: #FEF5E7;
-      --ink: #3A3630;
-      --heading: #38512F;
-      --muted: #6B5D4F;
-      --line: rgba(58, 54, 48, 0.12);
-      --accent: #3A7BAA;
-
-      --term-bg: #1E1B17;
-      --term-text: #E8DDC8;
-      --term-cmd: #A8C37C;
-      --term-str: #E8C76C;
-      --term-flag: #D4A55C;
-      --term-dim: #7A6F60;
-      --term-comment: #6B5D4F;
-
-      --font-heading: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --font-body: 'Source Sans 3', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 17px; scroll-behavior: smooth; scroll-padding-top: 100px; }
-
-    body {
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    body.loaded { opacity: 1; }
-    body.fading { opacity: 0; }
-
-    .nav {
-      position: fixed;
-      top: 50%;
-      right: 40px;
-      transform: translateY(-50%);
-      z-index: 100;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 32px;
-    }
-    .nav a {
-      font-family: var(--font-heading);
-      font-size: 1.1rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--muted);
-      padding-bottom: 8px;
-      border-bottom: 1.5px solid rgba(58, 123, 170, 0.4);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    .nav a.active { color: var(--heading); border-color: var(--heading); }
-    .nav a:hover  { color: var(--heading); border-color: var(--heading); }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 240px minmax(0, 760px);
-      gap: 72px;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 112px 40px 120px;
-    }
-
-    .sidebar {
-      align-self: start;
-      position: sticky;
-      top: 100px;
-    }
-    .sidebar-inner {
-      background: var(--card);
-      padding: 28px 30px;
-      border-radius: 4px;
-    }
-    .sidebar-title {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--heading);
-      margin-bottom: 20px;
-      letter-spacing: -0.005em;
-    }
-    .sidebar ul { list-style: none; padding: 0; margin: 0; }
-    .sidebar li {
-      position: relative;
-      padding-left: 22px;
-      margin-bottom: 12px;
-      font-family: var(--font-heading);
-      font-size: 0.93rem;
-      line-height: 1.4;
-    }
-    .sidebar li:last-child { margin-bottom: 0; }
-    .sidebar li::before {
-      content: ">";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--accent);
-      font-weight: 500;
-      transition: color 0.15s ease, font-weight 0.15s ease;
-    }
-    .sidebar a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: none;
-      display: block;
-      transition: color 0.15s ease;
-    }
-    .sidebar a:hover { color: var(--heading); }
-    .sidebar li.active a { color: var(--heading); font-weight: 700; }
-    .sidebar li.active::before { color: var(--heading); font-weight: 700; }
-
-    .content { min-width: 0; }
-
-    h1.title {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: clamp(2.2rem, 4.5vw + 0.5rem, 3.4rem);
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--heading);
-      margin-bottom: 48px;
-    }
-
-    h2 {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 1.6rem;
-      color: var(--heading);
-      margin-top: 72px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      scroll-margin-top: 100px;
-    }
-    h2::before {
-      content: ">";
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    h3 {
-      font-family: var(--font-heading);
-      font-weight: 500;
-      font-size: 1.15rem;
-      color: var(--heading);
-      margin-top: 36px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-    h3::before {
-      content: ">";
-      color: var(--accent);
-      font-weight: 500;
-      font-size: 1rem;
-    }
-
-    p {
-      font-size: 1.02rem;
-      margin-bottom: 18px;
-      color: var(--ink);
-    }
-
-    strong { font-weight: 600; color: var(--heading); }
-    em { font-style: italic; color: var(--muted); }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(58, 123, 170, 0.35);
-      transition: border-color 0.2s ease;
-    }
-    a:hover { border-bottom-color: var(--accent); }
-
-    ul.chev, ol.chev {
-      list-style: none;
-      padding-left: 0;
-      margin: 0 0 24px 0;
-    }
-    ul.chev li, ol.chev li {
-      position: relative;
-      padding-left: 26px;
-      margin-bottom: 10px;
-      font-size: 1.02rem;
-      color: var(--ink);
-    }
-    ul.chev li::before, ol.chev li::before {
-      content: ">";
-      position: absolute;
-      left: 4px;
-      top: 0;
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-weight: 700;
-    }
-
-    /* ─── Terminal blocks (for actual shell commands) ─── */
-    pre.term {
-      background: var(--term-bg);
-      color: var(--term-text);
-      padding: 20px 24px;
-      border-radius: 4px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      line-height: 1.7;
-      margin: 18px 0 26px;
-      position: relative;
-    }
-    pre.term .prompt  { color: var(--term-dim); user-select: none; }
-    pre.term .cmd     { color: var(--term-cmd); font-weight: 500; }
-    pre.term .flag    { color: var(--term-flag); }
-    pre.term .str     { color: var(--term-str); }
-    pre.term .comment { color: var(--term-comment); font-style: italic; }
-
-    /* ─── Prompt blocks (for pasting into OpenCode chat) ─── */
-    pre.prompt {
-      background: var(--card);
-      border-left: 4px solid var(--accent);
-      padding: 16px 24px 20px;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      line-height: 1.65;
-      color: var(--ink);
-      white-space: pre-wrap;
-      word-break: normal;
-      overflow-wrap: anywhere;
-      margin: 18px 0 26px;
-      position: relative;
-    }
-    pre.prompt::before {
-      content: "copy this prompt";
-      display: block;
-      font-family: var(--font-heading);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-      user-select: none;
-    }
-
-    .copy-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      background: transparent;
-      border-radius: 3px;
-      padding: 4px 10px;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-    pre.term .copy-btn {
-      color: var(--term-dim);
-      border: 1px solid var(--term-dim);
-    }
-    pre.term .copy-btn:hover {
-      color: var(--term-text);
-      border-color: var(--term-text);
-    }
-    pre.term .copy-btn.copied {
-      color: var(--term-cmd);
-      border-color: var(--term-cmd);
-    }
-    pre.prompt .copy-btn {
-      color: var(--muted);
-      border: 1px solid var(--muted);
-    }
-    pre.prompt .copy-btn:hover {
-      color: var(--heading);
-      border-color: var(--heading);
-    }
-    pre.prompt .copy-btn.copied {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-    pre.term:hover .copy-btn,
-    pre.prompt:hover .copy-btn { opacity: 1; }
-
-    code.inline {
-      font-family: var(--font-mono);
-      font-size: 0.92em;
-      background: rgba(58, 54, 48, 0.08);
-      padding: 1px 6px;
-      border-radius: 3px;
-      color: var(--ink);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0 28px;
-      font-size: 0.95rem;
-    }
-    thead th {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--heading);
-      text-align: left;
-      padding: 10px 16px 10px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    tbody td {
-      padding: 12px 16px 12px 0;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-      color: var(--ink);
-      font-size: 0.92rem;
-    }
-    td code.inline { font-size: 0.85em; }
-
-    .walkthrough {
-      margin: 24px 0 8px;
-      counter-reset: wstep;
-    }
-    .walkthrough figure {
-      counter-increment: wstep;
-      margin: 0 0 28px;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-    .walkthrough figure::before {
-      content: counter(wstep, decimal-leading-zero);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-      padding-top: 2px;
-    }
-    .walkthrough .wstep-body p {
-      font-size: 0.98rem;
-      margin-bottom: 12px;
-    }
-    .walkthrough figure img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      border-radius: 4px;
-      background: var(--term-bg);
-    }
-
-    figure.diagram { margin: 28px 0 32px; }
-    figure.diagram img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      background: var(--card);
-    }
-    figure.diagram figcaption {
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 12px;
-      font-style: italic;
-      line-height: 1.55;
-      padding-left: 14px;
-      border-left: 2px solid var(--accent);
-    }
-
-    footer {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 40px 80px calc(40px + 240px + 72px);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    footer::before { content: "> "; color: var(--accent); font-weight: 500; }
-    footer a {
-      color: var(--muted);
-      border-bottom: 1px solid rgba(107, 93, 79, 0.3);
-    }
-
-    @media (max-width: 960px) {
-      .layout {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 88px 24px 80px;
-      }
-      .sidebar { position: static; }
-      .sidebar-inner { padding: 22px 26px; }
-      footer { padding: 0 24px 80px; }
-      .nav { top: 0; right: 0; transform: none; padding: 20px 24px; gap: 14px; }
-    }
-    @media (max-width: 600px) {
-      html { font-size: 16px; }
-      .nav { top: 0; right: 0; transform: none; padding: 20px 24px; gap: 14px; }
-      h2 { font-size: 1.4rem; margin-top: 56px; }
-      h3 { font-size: 1.05rem; }
-      pre.term { padding: 16px 18px; font-size: 0.8rem; }
-      pre.prompt { padding: 14px 20px 18px; font-size: 0.82rem; }
-      .copy-btn { opacity: 1; }
-      .walkthrough figure { grid-template-columns: 1fr; }
-      .walkthrough figure::before { padding-top: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-      html { scroll-behavior: auto; }
-    }
-  </style>
+<meta charset="utf-8">
+<title>Agentic coding tutorial</title>
+<meta name="description" content="A tutorial on building and publishing a website with a coding agent, by Mohan Golleru.">
+<meta property="og:title" content="Agentic coding tutorial">
+<meta property="og:description" content="A tutorial on building and publishing a website with a coding agent, by Mohan Golleru.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohanagolleru.github.io/work/agentic-coding.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter+Tight:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+.layout{display:grid;grid-template-columns:220px minmax(0,760px);gap:clamp(32px,6vw,96px);padding:20px var(--pad) 40px}
+.layout h1{margin-bottom:24px}
+.sidebar{position:sticky;top:32px;align-self:start}
+.sidebar-title{font:700 var(--title)/1.22 var(--sans);letter-spacing:-.022em;margin-bottom:12px}
+.sidebar li a{display:flex;align-items:center;gap:10px;min-height:36px;text-decoration:none;color:var(--mut);font-size:15px}
+.sidebar li a::before{content:"";flex:none;width:8px;height:8px;background:var(--dot)}
+.sidebar .active a{color:var(--ink);font-weight:600}.sidebar .active a::before{background:var(--red)}
+.content h2{margin:32px 0 14px;padding-top:18px;border-top:2px solid var(--ink)}.content h1+h2{margin-top:0}
+.content h3{margin:36px 0 12px}
+.content p,.content li{margin-bottom:16px;overflow-wrap:break-word}.content li{margin-bottom:10px}
+.content strong{font-weight:600}.chev{margin-bottom:24px}
+.chev li{position:relative;padding-left:24px}.chev{list-style:none}ol.chev{list-style:decimal;padding-left:28px}ol.chev li{padding-left:4px}ul.chev li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--ink)}
+code.inline{font:500 .93em var(--mono);background:var(--white);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;margin:18px 0 26px;padding:22px 24px;font:400 15px/1.65 var(--mono);overflow-x:auto}
+pre.term{background:var(--ink);color:#f1f1f0;padding-right:92px}.term .flag,.term .comment{color:#b5b5b4}.term .cmd{font-weight:600}
+pre.prompt{background:var(--white);border:1.5px dashed #6f6f6e;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.prompt::before{content:"Copy this prompt";display:block;font:700 var(--text)/1.3 var(--sans);letter-spacing:-.02em;margin-bottom:10px}
+.copy-btn{position:absolute;top:10px;right:10px;min-height:36px;padding:0 12px;border:1px solid currentColor;border-radius:4px;background:none;color:inherit;font:500 var(--small) var(--mono);cursor:pointer}.copy-btn.copied{background:var(--red);border-color:var(--red);color:#fff}
+table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:15px}th{font:700 var(--text) var(--sans);letter-spacing:-.02em;text-align:left;border-bottom:2px solid var(--ink)}td{border-bottom:1px solid var(--dot);vertical-align:top}th,td{padding:12px 16px 12px 0}
+.diagram{margin:28px 0 32px}.diagram img{width:100%;height:auto;background:#fff;padding:20px}.diagram figcaption{margin-top:12px;color:var(--mut);font-size:15px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout{gap:20px;padding-top:4px}.sidebar{position:static}.sidebar-title{display:none}.sidebar ul{display:flex;flex-wrap:wrap;gap:0 18px}.sidebar li a{min-height:40px}.sidebar li a::before{display:none}.sidebar .active a{font-weight:300;color:var(--mut)}}
+@media(max-width:620px){pre{padding:18px}th,td{padding:10px 10px 10px 0}table{display:block;overflow-x:auto;font-size:14px}}
+</style>
 </head>
 <body>
-
-  <nav class="nav" aria-label="Site navigation">
-    <a href="../index.html">Home</a>
-    <a href="../art.html">Art</a>
-    <a class="active" href="../work.html">Work</a>
-  </nav>
-
+<nav aria-label="Site"><a href="../index.html">Home</a><a href="../work.html" aria-current=page>Work</a><a href="../art.html">Art</a></nav>
   <main class="layout">
 
     <aside class="sidebar" aria-label="Tutorial outline">
@@ -467,7 +60,7 @@
 
     <article class="content">
 
-      <h1 class="title">1. Agentic Coding/Vibe Coding?</h1>
+      <h1>Agentic Coding / Vibe Coding?</h1>
 
       <h2 id="setup">Set up</h2>
 
@@ -485,7 +78,7 @@
       <p>Large language models changed the input from code to English. An <strong>agent</strong> is a language model wired to real tools: files, terminal, browser, git. You say "save this to a file" and the agent actually saves the file. You say "push this to GitHub" and it pushes. The model picks the next step based on your request and what it sees from the last one. That loop is the agent.</p>
 
       <figure class="diagram">
-        <img src="../assets/A1.png" alt="Three paradigms for using a language model. Top: prompting, where a prompt goes into an LLM and returns an answer. Middle: fixed steps, where a prompt is processed through a vector search step and then an LLM. Bottom: autonomous steps, where the LLM produces a plan and takes actions in a loop, updating the plan until it reaches an answer. This is called an LLM agent. A vertical control and autonomy scale on the right shows less autonomy at the top and more autonomy at the bottom." />
+        <img src="../img/A1.png" alt="Three paradigms for using a language model. Top: prompting, where a prompt goes into an LLM and returns an answer. Middle: fixed steps, where a prompt is processed through a vector search step and then an LLM. Bottom: autonomous steps, where the LLM produces a plan and takes actions in a loop, updating the plan until it reaches an answer. This is called an LLM agent. A vertical control and autonomy scale on the right shows less autonomy at the top and more autonomy at the bottom." />
         <figcaption>Three ways to use a language model. As you move down, the model gets more autonomy and you give up direct control. Agents live at the bottom: you describe intent, the model plans and executes.</figcaption>
       </figure>
 
@@ -780,24 +373,8 @@
 
   </main>
 
+<footer><a href="mailto:mgolleru@binghamton.edu">Email</a><a href="https://github.com/mohanagolleru" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohanasg/" target="_blank" rel="noopener">LinkedIn</a></footer>
   <script>
-    document.body.classList.add('loaded');
-
-    /* Page transitions on non-anchor internal links */
-    document.querySelectorAll('a[href]').forEach(function(link) {
-      if (link.hostname !== window.location.hostname && link.hostname !== '') return;
-      if (link.getAttribute('href').startsWith('mailto:')) return;
-      if (link.getAttribute('href').startsWith('#')) return;
-      if (link.target === '_blank') return;
-      link.addEventListener('click', function(e) {
-        var href = link.getAttribute('href');
-        e.preventDefault();
-        document.body.classList.add('fading');
-        document.body.classList.remove('loaded');
-        setTimeout(function() { window.location.href = href; }, 400);
-      });
-    });
-
     /* Copy buttons on both terminal and prompt blocks */
     document.querySelectorAll('pre.term, pre.prompt').forEach(function(pre) {
       var btn = document.createElement('button');

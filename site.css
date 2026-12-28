@@ -1,0 +1,116 @@
+/* Shared by every page. Change a colour, size or gap here and the whole site follows. */
+:root{color-scheme:light;--bg:#dfdfdd;--white:#fdfdfc;--ink:#1b1c1e;--mut:#555554;--dot:#a3a3a1;--red:#d71921;
+--sans:'Inter Tight','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+/* type: one scale for every page. page title, line under it, section heading, item title, text, small. --bio is the typewriter line. */
+--name:clamp(30px,3vw,42px);--role:clamp(20px,2.1vw,29px);--head:clamp(22px,1.9vw,26px);--title:19px;--text:16px;--small:14px;--bio:clamp(15px,1.2vw,17px);
+/* space: page edge, between sections (every page), between pictures */
+--pad:max(clamp(20px,5vw,72px),calc(50% - 500px));--sec:32px;--gap:20px;
+--t4:var(--text);--t5:var(--small)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:300 var(--text)/1.45 var(--sans);letter-spacing:-.006em;overflow-x:clip;-webkit-font-smoothing:antialiased;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .4 0 0 0 0 .4 0 0 0 .9 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E") var(--bg)}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0;list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.04em}
+h1{font-size:var(--name);line-height:1.05;text-wrap:balance}h2{font-size:var(--head);line-height:1.1;margin-bottom:20px}h3{font-size:var(--title);line-height:1.22;letter-spacing:-.022em}
+b,strong{font-weight:700}
+small{display:block;margin-top:6px;font-size:var(--small);color:var(--mut)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#b3131a}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+img,svg{display:block;max-width:100%}
+nav{display:flex;gap:4px;padding:14px calc(var(--pad) - 12px) 8px}
+nav a{height:44px;padding:0 12px;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:var(--text);font-weight:400;color:var(--mut)}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:700}
+nav a[aria-current]::before{content:"";width:8px;height:8px;background:var(--red)}
+.go{display:inline-block;line-height:44px;font-weight:400}
+/* The dashed frame with square handles. Closed on all sides, on the same edges as the columns below. */
+.frame{position:relative;border:1.5px dashed var(--mut)}
+.frame>s{position:absolute;width:13px;height:13px;border:2px solid var(--ink);background:var(--bg);z-index:2;transform:translate(-50%,-50%)}
+/* Work only: one red square in the bottom right handle of the frame, the same mark as the menu. */
+.work .frame>s:last-of-type{background:linear-gradient(var(--red),var(--red)) center/5px 5px no-repeat,var(--bg)}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);padding:8px var(--pad) 0;align-items:center}
+.solo{grid-template-columns:minmax(0,1fr)}
+@media(min-width:861px){.top:not(.solo)>.hero{grid-column:span 2}}
+.hero{--shot:31%;--in:clamp(12px,1.2vw,18px);display:grid;grid-template-columns:calc(var(--in) + var(--shot)) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(22px,2.6vw,42px)}
+.crop{overflow:hidden}.crop img{width:100%;height:164%;object-fit:cover;object-position:50% 0}
+.hero>img,.hero>.crop,.hero>button{position:absolute;left:var(--in);top:var(--in);width:var(--shot);height:calc(100% - 2*var(--in))}.say,.bio{grid-column:2}.hero>button img{width:100%;height:100%}.hero>img,.hero>button img{object-fit:cover;object-position:50% 38%}
+.hero{min-height:clamp(236px,22vw,325px)}
+.say{padding:clamp(24px,2.8vw,42px) clamp(16px,2vw,32px) 0 0;display:grid;gap:clamp(8px,1.5vw,24px)}
+.role{font-size:var(--role);line-height:1.14;letter-spacing:-.045em}
+.bio{padding:clamp(14px,1.4vw,20px) clamp(16px,2vw,32px) clamp(24px,2.8vw,42px) 0;max-width:66ch;font:300 var(--bio)/1.5 var(--mono);letter-spacing:-.03em}
+.side h2{margin-bottom:16px}.side a{line-height:36px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sec) clamp(36px,6vw,104px);padding:var(--sec) var(--pad) 0}
+.stack{display:grid;gap:clamp(36px,3.6vw,52px);align-content:start}
+.list{display:grid;gap:24px}.list li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:start}
+.cols p{margin-top:3px;max-width:52ch}
+.plate{width:100%;height:auto;background:#111214;border-radius:22%;fill:none;stroke-width:.84;stroke-linecap:round}
+.l0{stroke:#242528}.l2{stroke:#85868a}.l3{stroke:#fff}.l4{stroke:#e01e26}
+.art{padding:var(--sec) var(--pad) 0}
+.hd{display:flex;justify-content:space-between;align-items:baseline}
+.strip{display:flex;gap:var(--gap)}.strip a,.strip div{display:block}.strip img{width:100%;height:auto}
+main{padding-bottom:20px}
+footer{padding:0 var(--pad) 24px;display:flex;flex-wrap:wrap;gap:0 28px;color:var(--mut)}footer a{line-height:44px}
+/* The CV block: skills, then dated entries set in from their heading */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sr+.art{padding-top:14px}
+.res{padding:var(--sec) var(--pad) 0}.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,3.4vw,56px)}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(36px,6vw,104px)}.three p,.two p{margin-top:2px;max-width:46ch}
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sec) clamp(24px,3.4vw,56px);padding:var(--sec) var(--pad) 0}
+.ent+.ent{margin-top:20px}
+.meta{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2.6vw,44px);font-size:var(--small);font-weight:400;line-height:1.45;letter-spacing:-.01em;margin-bottom:4px}
+.meta span{display:inline-flex;align-items:center;gap:7px}.ic{width:15px;height:15px;flex:none}
+.ent h3+p,.sk h3+p{margin-top:1px}.ent p+p{margin-top:3px}.ent a,.bio a,.side a{display:inline-block;min-height:26px}.ent .meta+p{margin-top:0}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:18px}
+.side h2{display:none}.side ul{display:flex;flex-wrap:wrap;gap:0 22px}.side a{line-height:44px}}
+@media(max-width:700px){.three,.two,.cv{grid-template-columns:minmax(0,1fr)}.three{gap:22px}.two{gap:26px}.cols{grid-template-columns:minmax(0,1fr)}h2{margin-bottom:20px}
+.hero{--shot:32%;grid-template-rows:auto auto;column-gap:16px;min-height:0}.hero>img,.hero>.crop,.hero>button{position:static;grid-row:1;width:calc(100% - var(--in));margin:var(--in) 0 0 var(--in);height:auto;aspect-ratio:4/5}
+.say{align-content:end;padding:var(--in) 4px 2px 0}.bio{grid-column:1/-1;padding:18px 16px 24px var(--in)}
+.list li{gap:14px}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}:root{--gap:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Capitals of the title start level with the top of the 60px tile, and the second line of text ends level with its foot. */
+.list li>div{margin-top:-4px}
+@media(max-width:700px){.strip a img{aspect-ratio:4/5;object-fit:cover}}
+
+/* Home: one set of columns for the whole page.
+   photo        name, bio     Contact
+   Skills       Education     Research experience
+   (Skills)     Research      Research            */
+.home{--g:36px;--c1:204px;--c3:clamp(318px,31vw,342px);display:grid;grid-template-columns:var(--c1) minmax(0,1fr) var(--c3);gap:var(--sec) var(--g);padding:8px var(--pad) 40px;align-items:start}
+.home .hero{grid-column:1/-1;grid-template-columns:calc(var(--c1) - 1.5px) minmax(0,1fr);column-gap:var(--g);min-height:0}
+.home .hero>img{width:calc(var(--c1) - var(--in) - 1.5px)}
+.home .say{padding-top:clamp(20px,2vw,28px);gap:clamp(8px,1.1vw,16px)}.home .bio{padding-bottom:clamp(20px,2vw,28px)}
+.home .side{padding-top:clamp(20px,2vw,28px)}
+.home h2{margin-bottom:16px}.home .rsc h2{margin-bottom:20px}
+/* Skills runs the full height beside Education and Research; its entries share out the space. Each degree starts level with the job beside it. */
+.home .skl{grid-row:2/4;align-self:stretch;display:grid;grid-template-rows:auto 1fr}.home .sk{display:grid;gap:9px;align-content:space-between}.home .bio{max-width:none;text-wrap:balance}.home .ent>p:not(.meta){min-height:27px}}
+
+.home .rsc{grid-column:2/4}.home .rl{display:grid;grid-template-columns:minmax(0,1fr) var(--c3);gap:20px var(--g)}.home .rl p{margin-top:1px;max-width:62ch;text-wrap:pretty}
+@media(max-width:1060px){.home{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sec) 36px}.home>*{grid-column:1/-1;grid-row:auto}.home .hero{grid-column:1/-1;min-height:216px}
+.home .side{margin:-20px 0 -12px;padding:0}.home .side h2{display:none}.home .side ul{display:flex;flex-wrap:wrap;gap:0 22px}.home .side a{line-height:44px;min-height:44px}
+.home .rsc{grid-column:1/-1;order:1}.home .rl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.home .edu{grid-column:1;order:2}.home .exp{grid-column:2;order:2}.home .skl{grid-row:auto;order:3;display:block}.home .sk{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px}}
+@media(max-width:700px){.home{grid-template-columns:minmax(0,1fr)}.home .edu,.home .exp{grid-column:1}
+.home .hero{grid-template-columns:calc(var(--in) + 32%) minmax(0,1fr);column-gap:16px;min-height:0}.home .hero>img{width:calc(100% - var(--in))}.home .say{padding-top:var(--in);gap:6px}
+.home .rl,.home .sk{grid-template-columns:minmax(0,1fr)}.home .sk{gap:16px}}
+/* Research carries the same frame as the photo and name. On wide screens it hangs half a gap to the left, so its text still lines up with Education and Research experience. */
+.home .rsc{--p:18px;margin-left:calc(var(--g)/-2);padding:22px var(--p) 22px calc(var(--g)/2 - 1.5px)}.home .rsc .rl{grid-template-columns:minmax(0,1fr) calc(var(--c3) - var(--p) - 1.5px)}
+@media(max-width:1060px){.home .rsc{margin-left:0;padding:24px}.home .rsc .rl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.home .rsc{padding:22px 16px 24px}.home .rsc .rl{grid-template-columns:minmax(0,1fr)}}
+/* Work: three equal columns. The lead project over the first two, Teaching over the third. */
+.work{--bio:15px;--g:24px;--c:calc((100% - 2*var(--g))/3);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px var(--g);padding:8px var(--pad) 20px;align-items:start}
+/* The three lists share their rows, so the first, second and third project line up across the page. */
+.grp{display:grid;grid-row:span 4;grid-template-rows:subgrid}.grp h2{margin:0}.work .grp .list{grid-row:span 3;display:grid;grid-template-rows:subgrid;gap:20px}
+.work .hero{grid-column:1/3;margin-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g);min-height:clamp(232px,19vw,264px)}
+.work .crop{width:calc(50% - var(--g)/2 - var(--in))}.work .crop img{height:100%;object-position:50% 9%}
+.work .say{padding-top:clamp(20px,2vw,28px);gap:clamp(6px,.8vw,12px)}.work .bio{text-wrap:pretty;padding-bottom:20px;padding-right:16px}
+.work h1{font-size:clamp(26px,2.3vw,33px);text-wrap:balance}.work .role{font-size:clamp(19px,1.7vw,24px)}
+.work .grp.one{grid-row:span 2}.work .grp.one .list{grid-row:span 1}.work .teach{padding-top:clamp(20px,2vw,28px)}.work .list{gap:20px}.work .list p,.work h3{text-wrap:balance}.work .list p{margin-top:1px}
+.in{padding:4px 0}
+@media(max-width:1060px){.work{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}.work .grp.one,.work .teach{margin-top:12px}.work .teach{order:9;padding:0;grid-row:span 2}.work .hero{grid-column:1/-1;column-gap:36px}.work .crop{width:calc(50% - 18px - var(--in))}}
+@media(max-width:700px){.work{grid-template-columns:minmax(0,1fr)}.work .grp,.work .grp .list,.work .teach{display:block}.work .grp h2,.work .teach h2{margin-bottom:20px}.work .list li+li{margin-top:20px}.work .grp+.grp,.work .teach{margin-top:12px}.work .grp,.work .grp.one,.work .teach{grid-row:auto}.work .hero{grid-template-columns:minmax(0,1fr);min-height:0}.work .crop{width:calc(100% - 2*var(--in));aspect-ratio:16/10}.work .say{grid-column:1;grid-row:2;padding:18px 16px 0 var(--in)}.work .bio{padding-top:12px}}
+
+/* Wide screens: the three contact links sit at the right end of the photo frame, centred on each other and on the frame. */
+@media(min-width:1061px){.home{--bio:17px}.home .hero{grid-area:1/1/2/-1;padding-right:calc(22.1% + 12px)}.home .side{grid-area:1/3;justify-self:end;position:relative}
+.home .edu{grid-area:2/2}.home .exp{grid-area:2/3}.home .rsc{grid-area:3/2/4/4}
+.home .side{width:max-content;padding:0 20px 0 0;align-self:center;text-align:center}.home .side h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}.home .side a{line-height:clamp(42px,3.5vw,50px)}}
+/* Work, Art and the tutorial: contact links end at the right edge, the side they sit on at Home. Phones keep them on the left. */
+@media(min-width:701px){footer{justify-content:flex-end}}
