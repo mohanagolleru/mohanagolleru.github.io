@@ -107,7 +107,7 @@ footer{padding:0 var(--pad) 24px;display:flex;flex-wrap:wrap;gap:0 28px;color:va
 @media(max-width:700px){.work{grid-template-columns:minmax(0,1fr)}.work .grp,.work .grp .list,.work .teach{display:block}.work .grp h2,.work .teach h2{margin-bottom:20px}.work .list li+li{margin-top:20px}.work .grp+.grp,.work .teach{margin-top:12px}.work .grp,.work .grp.one,.work .teach{grid-row:auto}.work .hero{grid-template-columns:minmax(0,1fr);min-height:0}.work .crop{width:calc(100% - 2*var(--in));aspect-ratio:16/10}.work .say{grid-column:1;grid-row:2;padding:18px 16px 0 var(--in)}.work .bio{padding-top:12px}}
 
 /* Wide screens: the three contact links sit at the right end of the photo frame, centred on each other and on the frame. */
-@media(min-width:1061px){.home{--bio:17px}.home .hero{grid-area:1/1/2/-1;padding-right:calc(22.1% + 12px)}.home .side{grid-area:1/3;justify-self:end;position:relative}
+@media(min-width:1061px){.home{--bio:17px}.home .hero{grid-area:1/1/2/-1;padding-right:118px}.home .side{grid-area:1/3;justify-self:end;position:relative}
 .home .edu{grid-area:2/2}.home .exp{grid-area:2/3}.home .rsc{grid-area:3/2/4/4}
 .home .side{width:max-content;padding:0 20px 0 0;align-self:center;text-align:center}.home .side h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}.home .side a{line-height:clamp(42px,3.5vw,50px)}}
 /* Work, Art and the tutorial: contact links end at the right edge, the side they sit on at Home. Phones keep them on the left. */
@@ -115,3 +115,10 @@ footer{padding:0 var(--pad) 24px;display:flex;flex-wrap:wrap;gap:0 28px;color:va
 /* Small tool logos inside the Skills text. */
 .lg{white-space:nowrap}.lg img{display:inline-block;width:auto;margin-right:5px;vertical-align:-3px}.lg+.lg{margin-left:2px}
 .lg img[height="17"]{height:17px}.lg img[height="14"]{height:14px}.lg img[height="16"]{height:16px}.lg img[height="18"]{height:18px}.lg img[height="21"]{height:21px;margin:-3px 5px -3px 0;vertical-align:-3px}.lg img[height="15"]{height:15px;vertical-align:-2px}.lg img[height="11"]{height:11px;vertical-align:0}
+/* The full name: one line on laptops, a little smaller on phones. */
+@media(max-width:700px){.home{--name:26px}}@media(max-width:360px){.home{--name:23px}}
+/* Contact links: a small icon, then the underlined word. */
+.ci{width:16px;height:16px;flex:none}.side a,footer a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.side a span,footer a span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;line-height:26px}
+.home .side a,footer a{min-height:44px}
+@media(min-width:1061px){.home .side a{min-height:clamp(42px,3.5vw,50px)}.home .side li{display:flex;justify-content:center}}
+@media(max-width:400px){.home .side ul{gap:0 16px}footer{gap:0 20px}.ci{width:15px;height:15px}.side a,footer a{gap:6px}}
