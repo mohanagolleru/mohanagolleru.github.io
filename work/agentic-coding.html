@@ -75,7 +75,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:15px}th{f
 
       <p>For fifty years, using a computer to do anything useful meant writing code. Rules in a language the machine understood. If you couldn't code, you couldn't automate. Whole fields were stuck not for lack of ideas but for lack of people who could implement them.</p>
 
-      <p>Large language models changed the input from code to English. An <strong>agent</strong> is a language model wired to real tools: files, terminal, browser, git. You say "save this to a file" and the agent actually saves the file. You say "push this to GitHub" and it pushes. The model picks the next step based on your request and what it sees from the last one. That loop is the agent.</p>
+      <p>Large language models changed the input from code to English. An <strong>agent</strong> is a language model wired to real tools: files, terminal, browser, Git. You say "save this to a file" and the agent actually saves the file. You say "push this to GitHub" and it pushes. The model picks the next step based on your request and what it sees from the last one. That loop is the agent.</p>
 
       <figure class="diagram">
         <img src="../img/A1.png" alt="Three paradigms for using a language model. Top: prompting, where a prompt goes into an LLM and returns an answer. Middle: fixed steps, where a prompt is processed through a vector search step and then an LLM. Bottom: autonomous steps, where the LLM produces a plan and takes actions in a loop, updating the plan until it reaches an answer. This is called an LLM agent. A vertical control and autonomy scale on the right shows less autonomy at the top and more autonomy at the bottom." />
@@ -117,7 +117,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:15px}th{f
           </tr>
           <tr>
             <td><strong>Aider</strong></td>
-            <td>Python CLI, git-native</td>
+            <td>Python CLI, Git-native</td>
             <td>Yes</td>
             <td><a href="https://aider.chat">aider.chat</a></td>
           </tr>
@@ -309,7 +309,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:15px}th{f
 
 <pre class="prompt">Publish this folder as my personal website at USERNAME.github.io. My GitHub username is USERNAME.</pre>
 
-      <p>OpenCode will start working. It turns your folder into a git repository, commits your files, and asks for your GitHub personal access token so it can create the new repository and push. When the token prompt appears, paste the <code class="inline">ghp_</code> token you copied a moment ago. OpenCode uses it once and does not save it.</p>
+      <p>OpenCode will start working. It turns your folder into a Git repository, commits your files, and asks for your GitHub personal access token so it can create the new repository and push. When the token prompt appears, paste the <code class="inline">ghp_</code> token you copied a moment ago. OpenCode uses it once and does not save it.</p>
 
       <p>Approve each shell command OpenCode asks to run. The whole sequence takes about 30 seconds. When it finishes, OpenCode reports the URL of your new repository.</p>
 
