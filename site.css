@@ -114,3 +114,8 @@ footer{padding:0 var(--pad) 24px;display:flex;flex-wrap:wrap;gap:0 28px;color:va
 .home .side{width:max-content;padding:0 20px 0 0;align-self:center;text-align:center}.home .side h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}.home .side a{line-height:clamp(42px,3.5vw,50px)}}
 /* Work, Art and the tutorial: contact links end at the right edge, the side they sit on at Home. Phones keep them on the left. */
 @media(min-width:701px){footer{justify-content:flex-end}}
+/* Small tool logos inside the Skills text. */
+.lg{white-space:nowrap}.lg img{display:inline-block;width:auto;margin-right:5px;vertical-align:-3px}.lg+.lg{margin-left:2px}
+.lg img[height="17"]{height:17px}.lg img[height="14"]{height:14px}.lg img[height="16"]{height:16px}.lg img[height="18"]{height:18px}.lg img[height="21"]{height:21px;margin:-3px 5px -3px 0;vertical-align:-3px}.lg img[height="15"]{height:15px;vertical-align:-2px}.lg img[height="11"]{height:11px;vertical-align:0}
+/* Skills is one line taller with the logos; the Research frame takes a little more room so both end level. */
+@media(min-width:1061px){.home .rsc{padding-top:26px;padding-bottom:26px;align-self:stretch}.home .rsc .rl{row-gap:24px}.home .sk{gap:8px}}
