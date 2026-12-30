@@ -121,3 +121,7 @@ footer{padding:0 var(--pad) 24px;display:flex;flex-wrap:wrap;gap:0 28px;color:va
 .ci{width:13px;height:13px;flex:none}.side a,footer a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:var(--small);text-decoration:none}.side a span,footer a span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;line-height:26px}
 @media(min-width:1061px){.home .side a{min-height:clamp(40px,3.2vw,46px)}.home .side li{display:flex;justify-content:center}}
 @media(max-width:400px){footer{gap:0 24px}}
+/* Home has no bio line: the name and role sit in the middle of the frame, beside the photo. */
+.home .say{grid-row:1/-1;align-content:center;padding-top:0;padding-bottom:0}
+@media(min-width:1061px){.home .hero{min-height:213px}}
+@media(max-width:700px){.home .hero{padding-bottom:var(--in)}.home .say{grid-row:1;padding-top:var(--in)}}
