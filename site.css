@@ -125,3 +125,10 @@ footer{padding:0 var(--pad) 24px;display:flex;flex-wrap:wrap;gap:0 28px;color:va
 .home .say{grid-row:1/-1;align-content:center;padding-top:0;padding-bottom:0}
 @media(min-width:1061px){.home .hero{min-height:213px}}
 @media(max-width:700px){.home .hero{padding-bottom:var(--in)}.home .say{grid-row:1;padding-top:var(--in)}}
+/* Research: three areas, names only. */
+.home .rsc .rl{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}.home .rl li{align-items:center}.home .rl h3{text-wrap:balance;margin:0}.home .rl p{display:none}
+@media(max-width:700px){.home .rsc .rl{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1061px){.home .rsc{align-self:stretch;display:grid;grid-template-rows:auto 1fr;align-items:center}}
+@media(min-width:1061px){.home .sk{gap:14px}}
+@media(min-width:701px){.home .rl li{display:grid;grid-template-columns:60px;gap:12px;justify-items:start}.home .rl h3{white-space:nowrap}}
+@media(min-width:1061px){.home .sk{gap:18px}}
