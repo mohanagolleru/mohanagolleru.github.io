@@ -1,0 +1,3 @@
+# Keep the artwork out of image search.
+User-agent: *
+Disallow: /img/a
