@@ -150,3 +150,4 @@ main{padding-bottom:40px}
 .work section.teach h2{margin-bottom:2px}.work .ta{margin:0 0 18px;font-weight:300}.work .no{display:block}
 @media(max-width:1060px){.work .grp.one{display:block}.work .grp.one h2{margin-bottom:20px}}
 @media(max-width:700px){.work .teach .list{display:block}}
+@media(min-width:1061px){.work .teach{padding-top:16px}}
